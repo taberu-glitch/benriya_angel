@@ -1,0 +1,2123 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LP制作ヒアリングシート | 5分で完了・選択式</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F5F1E8;
+    --bg-card: #FDFBF5;
+    --ink: #1A1614;
+    --ink-soft: #6B5F55;
+    --ink-mute: #A89F93;
+    --line: #D9CDB5;
+    --line-soft: #E8DFC8;
+    --accent: #C4452D;
+    --accent-dark: #8E2F1A;
+    --success: #3F5B3C;
+    --gold: #C5A572;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.75;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+  .en { font-family: "Fraunces", serif; font-style: italic; letter-spacing: 0.02em; }
+  .en-tracking {
+    font-family: "Fraunces", serif;
+    font-weight: 400;
+    font-style: italic;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    font-size: 0.7rem;
+  }
+
+  /* ============ HEADER ============ */
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    padding: 18px 40px;
+    background: rgba(245, 241, 232, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line-soft);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    letter-spacing: 0.02em;
+  }
+  .brand-mark {
+    width: 32px; height: 32px;
+    background: var(--ink);
+    color: var(--bg);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Fraunces", serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 0.95rem;
+  }
+  .brand small {
+    display: block;
+    font-size: 0.65rem;
+    font-weight: 400;
+    color: var(--ink-soft);
+    letter-spacing: 0.1em;
+  }
+
+  .progress {
+    flex: 1;
+    max-width: 500px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .progress-label {
+    font-size: 0.75rem;
+    color: var(--ink-soft);
+    white-space: nowrap;
+    letter-spacing: 0.05em;
+  }
+  .progress-label strong { color: var(--accent); font-weight: 700; }
+  .progress-bar {
+    flex: 1;
+    height: 3px;
+    background: var(--line-soft);
+    border-radius: 3px;
+    overflow: hidden;
+    position: relative;
+  }
+  .progress-fill {
+    position: absolute;
+    top: 0; left: 0;
+    height: 100%;
+    background: var(--accent);
+    border-radius: 3px;
+    transition: width 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+    width: 0%;
+  }
+  .price-tag {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+    white-space: nowrap;
+  }
+  .price-tag .num {
+    font-family: "Fraunces", serif;
+    font-weight: 500;
+    font-size: 1.05rem;
+    color: var(--ink);
+  }
+
+  /* ============ MAIN ============ */
+  .main {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 60px 40px 140px;
+  }
+
+  /* ============ STEPS ============ */
+  .step {
+    display: none;
+    animation: fadeUp 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .step.active { display: block; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .step-head { margin-bottom: 56px; }
+  .step-num {
+    display: inline-block;
+    font-family: "Fraunces", serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 0.9rem;
+    color: var(--accent);
+    margin-bottom: 12px;
+    letter-spacing: 0.15em;
+  }
+  .step-head h2 {
+    font-family: "Shippori Mincho", serif;
+    font-weight: 600;
+    font-size: clamp(1.6rem, 3vw, 2.3rem);
+    line-height: 1.4;
+    letter-spacing: 0.02em;
+    margin-bottom: 14px;
+  }
+  .step-head p {
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+    max-width: 640px;
+  }
+
+  /* ============ INTRO ============ */
+  .intro {
+    text-align: center;
+    padding: 40px 0 0;
+  }
+  .intro .en-tracking { color: var(--accent); margin-bottom: 24px; display: block; }
+  .intro h1 {
+    font-family: "Shippori Mincho", serif;
+    font-weight: 600;
+    font-size: clamp(2rem, 4.5vw, 3.4rem);
+    line-height: 1.45;
+    letter-spacing: 0.03em;
+    margin-bottom: 32px;
+  }
+  .intro h1 .hl {
+    color: var(--accent);
+    position: relative;
+  }
+  .intro h1 .hl::after {
+    content: "";
+    position: absolute;
+    bottom: -4px; left: 0;
+    width: 100%; height: 6px;
+    background: rgba(197, 165, 114, 0.35);
+    z-index: -1;
+    border-radius: 3px;
+  }
+  .intro-lead {
+    color: var(--ink-soft);
+    font-size: 1rem;
+    line-height: 2.1;
+    max-width: 640px;
+    margin: 0 auto 56px;
+  }
+  .intro-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    max-width: 720px;
+    margin: 0 auto 60px;
+  }
+  .intro-card {
+    padding: 28px 20px;
+    background: var(--bg-card);
+    border: 1px solid var(--line-soft);
+    border-radius: 16px;
+    text-align: left;
+  }
+  .intro-card .ic-num {
+    font-family: "Fraunces", serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1.2rem;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+  .intro-card h3 {
+    font-size: 0.95rem;
+    margin-bottom: 6px;
+    font-weight: 700;
+  }
+  .intro-card p {
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+    line-height: 1.7;
+  }
+
+  .start-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 22px 40px;
+    background: var(--ink);
+    color: var(--bg);
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 1rem;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s;
+    box-shadow: 0 12px 28px -12px rgba(26, 22, 20, 0.4);
+  }
+  .start-btn:hover {
+    background: var(--accent);
+    transform: translateY(-2px);
+  }
+  .start-btn svg {
+    width: 16px; height: 16px;
+    transition: transform 0.2s;
+  }
+  .start-btn:hover svg { transform: translateX(4px); }
+
+  /* ============ FORM CONTROLS ============ */
+  .form-section { margin-bottom: 48px; }
+  .form-section:last-child { margin-bottom: 0; }
+  .label {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 18px;
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--ink);
+  }
+  .label .required {
+    font-size: 0.7rem;
+    color: var(--accent);
+    font-weight: 500;
+    letter-spacing: 0.05em;
+  }
+  .label .optional {
+    font-size: 0.7rem;
+    color: var(--ink-mute);
+    font-weight: 500;
+    letter-spacing: 0.05em;
+  }
+  .label small {
+    font-size: 0.78rem;
+    font-weight: 400;
+    color: var(--ink-soft);
+    margin-left: auto;
+  }
+
+  /* text input */
+  input[type="text"], input[type="tel"], input[type="email"] {
+    width: 100%;
+    padding: 16px 20px;
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: var(--ink);
+    transition: border-color 0.2s, background 0.2s;
+  }
+  input[type="text"]:focus, input[type="tel"]:focus, input[type="email"]:focus {
+    outline: none;
+    border-color: var(--accent);
+    background: #fff;
+  }
+  input::placeholder { color: var(--ink-mute); }
+
+  /* grid of option cards */
+  .options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 12px;
+  }
+  .options-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+  .options-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+  .options-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+
+  .opt {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px;
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 0.9rem;
+    font-weight: 500;
+    user-select: none;
+    position: relative;
+  }
+  .opt:hover {
+    border-color: var(--ink);
+    background: #fff;
+    transform: translateY(-1px);
+  }
+  .opt input { position: absolute; opacity: 0; pointer-events: none; }
+  .opt .opt-ic {
+    width: 20px; height: 20px;
+    border: 1.5px solid var(--line);
+    border-radius: 6px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+  }
+  .opt.radio .opt-ic { border-radius: 50%; }
+  .opt .opt-ic svg { width: 12px; height: 12px; opacity: 0; color: var(--bg); }
+  .opt.selected {
+    border-color: var(--accent);
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(196, 69, 45, 0.08);
+  }
+  .opt.selected .opt-ic {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .opt.selected .opt-ic svg { opacity: 1; }
+  .opt .opt-emoji { font-size: 1.1rem; }
+
+  /* Big mood cards */
+  .mood-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+  }
+  .mood {
+    padding: 24px 18px;
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .mood input { position: absolute; opacity: 0; pointer-events: none; }
+  .mood:hover {
+    border-color: var(--ink);
+    transform: translateY(-2px);
+  }
+  .mood.selected {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(196, 69, 45, 0.1);
+    background: #fff;
+  }
+  .mood-visual {
+    width: 56px; height: 56px;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+  }
+  .mood h4 { font-size: 0.88rem; font-weight: 700; margin-bottom: 4px; }
+  .mood p { font-size: 0.72rem; color: var(--ink-soft); line-height: 1.5; }
+
+  /* Color palette cards */
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+  .palette {
+    padding: 22px;
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    cursor: pointer;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .palette input { position: absolute; opacity: 0; pointer-events: none; }
+  .palette:hover {
+    border-color: var(--ink);
+    transform: translateY(-2px);
+  }
+  .palette.selected {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(196, 69, 45, 0.1);
+  }
+  .palette-preview {
+    height: 96px;
+    border-radius: 12px;
+    margin-bottom: 18px;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(0,0,0,0.04);
+  }
+  .palette-preview .pp-bg { position: absolute; inset: 0; }
+  .palette-preview .pp-accent {
+    position: absolute;
+    top: 20px; left: 20px;
+    width: 28%; height: 56%;
+    border-radius: 8px;
+  }
+  .palette-preview .pp-sub {
+    position: absolute;
+    bottom: 16px; right: 16px;
+    width: 44%; height: 28%;
+    border-radius: 6px;
+  }
+  .palette-preview .pp-dot {
+    position: absolute;
+    bottom: 16px; left: 20px;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+  }
+  .palette-name {
+    font-family: "Shippori Mincho", serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+    letter-spacing: 0.02em;
+  }
+  .palette-en {
+    font-size: 0.72rem;
+    color: var(--ink-soft);
+    margin-bottom: 10px;
+    font-family: "Fraunces", serif;
+    font-style: italic;
+    letter-spacing: 0.15em;
+  }
+  .palette-desc {
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+    line-height: 1.6;
+    margin-bottom: 14px;
+  }
+  .palette-chips {
+    display: flex;
+    gap: 6px;
+  }
+  .palette-chip {
+    flex: 1;
+    padding: 6px 4px;
+    border-radius: 6px;
+    font-family: "Fraunces", serif;
+    font-size: 0.65rem;
+    font-style: italic;
+    text-align: center;
+    letter-spacing: 0.05em;
+    border: 1px solid rgba(0,0,0,0.04);
+  }
+  .palette-check {
+    position: absolute;
+    top: 16px; right: 16px;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .palette-check svg { width: 14px; height: 14px; color: #fff; }
+  .palette.selected .palette-check { opacity: 1; }
+
+  /* Font style */
+  .font-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+  .font-opt {
+    padding: 28px 24px;
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    cursor: pointer;
+    transition: all 0.25s;
+    position: relative;
+  }
+  .font-opt input { position: absolute; opacity: 0; pointer-events: none; }
+  .font-opt:hover { border-color: var(--ink); }
+  .font-opt.selected {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(196, 69, 45, 0.1);
+  }
+  .font-preview {
+    font-size: 1.8rem;
+    line-height: 1.3;
+    margin-bottom: 6px;
+    letter-spacing: 0.02em;
+  }
+  .font-preview-en {
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+    margin-bottom: 14px;
+    letter-spacing: 0.04em;
+  }
+  .font-name {
+    font-size: 0.82rem;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+  .font-desc {
+    font-size: 0.72rem;
+    color: var(--ink-soft);
+  }
+
+  /* ============ NAV BAR ============ */
+  .nav-bar {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    z-index: 40;
+    padding: 18px 40px;
+    background: rgba(245, 241, 232, 0.96);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid var(--line-soft);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    transform: translateY(0);
+    transition: transform 0.3s;
+  }
+  .nav-bar.hidden { transform: translateY(100%); }
+  .btn {
+    padding: 14px 32px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: inherit;
+  }
+  .btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+  }
+  .btn-prev {
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--line);
+  }
+  .btn-prev:hover:not(:disabled) {
+    background: var(--bg-card);
+    border-color: var(--ink);
+  }
+  .btn-next {
+    background: var(--ink);
+    color: var(--bg);
+    padding-right: 24px;
+  }
+  .btn-next:hover:not(:disabled) { background: var(--accent); }
+  .btn svg { width: 14px; height: 14px; }
+  .nav-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    font-size: 0.78rem;
+  }
+  .nav-info .cur { font-weight: 700; color: var(--accent); }
+  .nav-info .total { color: var(--ink-mute); }
+
+  /* ============ SUMMARY ============ */
+  .summary-content {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 36px;
+    margin-bottom: 32px;
+  }
+  .summary-content h3 {
+    font-family: "Shippori Mincho", serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line-soft);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .summary-content h3 .num {
+    font-family: "Fraunces", serif;
+    font-style: italic;
+    font-size: 0.9rem;
+    color: var(--accent);
+  }
+  .summary-content h3:not(:first-child) { margin-top: 36px; }
+  .summary-row {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 20px;
+    padding: 10px 0;
+    font-size: 0.88rem;
+  }
+  .summary-row .key {
+    color: var(--ink-soft);
+    font-weight: 500;
+  }
+  .summary-row .val {
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .summary-row .val.mute { color: var(--ink-mute); font-style: italic; }
+  .summary-row .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .summary-chip {
+    padding: 4px 12px;
+    background: var(--bg);
+    border-radius: 999px;
+    font-size: 0.78rem;
+    border: 1px solid var(--line-soft);
+  }
+
+  .prompt-output {
+    background: #1a1614;
+    color: #e8dfc8;
+    border-radius: 20px;
+    padding: 32px;
+    font-family: "SF Mono", Consolas, monospace;
+    font-size: 0.82rem;
+    line-height: 1.7;
+    max-height: 420px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    word-break: break-all;
+    margin-bottom: 20px;
+  }
+  .prompt-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .btn-copy {
+    background: var(--accent);
+    color: #fff;
+    padding: 14px 28px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.88rem;
+    border: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.2s;
+  }
+  .btn-copy:hover { background: var(--accent-dark); }
+  .btn-copy.copied { background: var(--success); }
+  .btn-download {
+    background: var(--bg-card);
+    color: var(--ink);
+    padding: 14px 28px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.88rem;
+    border: 1px solid var(--line);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .btn-download:hover { background: #fff; border-color: var(--ink); }
+
+  .success-banner {
+    text-align: center;
+    padding: 40px 0;
+  }
+  .success-banner .en-tracking { color: var(--success); display: block; margin-bottom: 14px; }
+  .success-banner h2 {
+    font-family: "Shippori Mincho", serif;
+    font-size: 2rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .success-banner p { color: var(--ink-soft); font-size: 0.95rem; }
+
+  /* ============ UPLOAD ============ */
+  .upload-area {
+    border: 2px dashed var(--line);
+    border-radius: 16px;
+    padding: 36px 24px;
+    text-align: center;
+    background: var(--bg-card);
+    cursor: pointer;
+    transition: all 0.25s;
+    position: relative;
+  }
+  .upload-area:hover {
+    border-color: var(--accent);
+    background: #fff;
+  }
+  .upload-area.drag-over {
+    border-color: var(--accent);
+    background: rgba(196, 69, 45, 0.05);
+    transform: scale(1.01);
+  }
+  .upload-area .upload-icon {
+    width: 52px; height: 52px;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    background: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent);
+  }
+  .upload-area .upload-icon svg { width: 22px; height: 22px; }
+  .upload-area p { font-size: 0.92rem; font-weight: 600; margin-bottom: 4px; }
+  .upload-area .upload-sub { font-size: 0.78rem; color: var(--ink-soft); font-weight: 400; margin-bottom: 0; }
+
+  .upload-previews {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .upload-previews:empty { display: none; }
+  .upload-preview-item {
+    position: relative;
+    aspect-ratio: 1;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: var(--bg-card);
+    animation: fadeUp 0.3s ease;
+  }
+  .upload-preview-item img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .upload-preview-item .filename {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: 6px 8px;
+    font-size: 0.68rem;
+    background: linear-gradient(transparent, rgba(0,0,0,0.75));
+    color: #fff;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .upload-preview-item .remove-btn {
+    position: absolute;
+    top: 6px; right: 6px;
+    width: 24px; height: 24px;
+    background: rgba(0,0,0,0.65);
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    transition: background 0.2s;
+  }
+  .upload-preview-item .remove-btn:hover { background: var(--accent); }
+
+  /* ============ SUBMIT / STATES ============ */
+  .submit-area {
+    margin-top: 40px;
+    padding: 36px 32px;
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    text-align: center;
+  }
+  .submit-area p.submit-note {
+    margin-bottom: 24px;
+    color: var(--ink-soft);
+    font-size: 0.88rem;
+  }
+  .btn-submit {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 22px 48px;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 1rem;
+    border: none;
+    cursor: pointer;
+    transition: all 0.25s;
+    box-shadow: 0 14px 32px -10px rgba(196, 69, 45, 0.5);
+    font-family: inherit;
+  }
+  .btn-submit:hover:not(:disabled) {
+    background: var(--accent-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 18px 36px -10px rgba(196, 69, 45, 0.6);
+  }
+  .btn-submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  .btn-submit svg { width: 18px; height: 18px; }
+
+  .state-view {
+    text-align: center;
+    padding: 60px 20px;
+  }
+  .loading-ring {
+    width: 64px; height: 64px;
+    border: 3px solid var(--line);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    margin: 0 auto 32px;
+    animation: spin 0.9s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .state-view h2 {
+    font-family: "Shippori Mincho", serif;
+    font-size: 2rem;
+    font-weight: 600;
+    margin-bottom: 14px;
+    letter-spacing: 0.02em;
+  }
+  .state-view p {
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+    max-width: 480px;
+    margin: 0 auto;
+    line-height: 2;
+  }
+  .state-icon {
+    width: 96px; height: 96px;
+    margin: 0 auto 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .state-icon.success {
+    background: rgba(63, 91, 60, 0.12);
+    color: var(--success);
+  }
+  .state-icon.error {
+    background: rgba(196, 69, 45, 0.12);
+    color: var(--accent);
+  }
+  .state-icon svg { width: 44px; height: 44px; }
+  @keyframes popIn {
+    0% { opacity: 0; transform: scale(0.5); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+  .next-steps {
+    margin: 40px auto 0;
+    padding: 28px;
+    background: var(--bg);
+    border-radius: 16px;
+    max-width: 520px;
+    text-align: left;
+  }
+  .next-steps h4 {
+    font-family: "Fraunces", serif;
+    font-style: italic;
+    font-size: 0.82rem;
+    font-weight: 500;
+    margin-bottom: 14px;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+  .next-steps ol {
+    list-style: none;
+    counter-reset: step;
+  }
+  .next-steps li {
+    padding: 10px 0;
+    padding-left: 32px;
+    font-size: 0.88rem;
+    color: var(--ink);
+    position: relative;
+    counter-increment: step;
+  }
+  .next-steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0; top: 10px;
+    width: 22px; height: 22px;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Fraunces", serif;
+    font-size: 0.72rem;
+    font-weight: 500;
+    font-style: italic;
+  }
+  .next-steps li + li { border-top: 1px solid var(--line-soft); }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 860px) {
+    .header { padding: 14px 20px; gap: 16px; }
+    .brand { font-size: 0.82rem; }
+    .brand small { display: none; }
+    .price-tag { display: none; }
+    .progress { max-width: none; }
+    .main { padding: 40px 20px 120px; }
+    .options-grid, .options-grid.cols-3, .options-grid.cols-4 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .mood-grid { grid-template-columns: repeat(2, 1fr); }
+    .palette-grid { grid-template-columns: 1fr; }
+    .font-grid { grid-template-columns: 1fr; }
+    .intro-cards { grid-template-columns: 1fr; }
+    .nav-bar { padding: 14px 20px; }
+    .btn { padding: 12px 20px; font-size: 0.82rem; }
+    .summary-row { grid-template-columns: 1fr; gap: 4px; padding: 8px 0; }
+    .summary-content { padding: 24px; }
+    .prompt-output { padding: 20px; font-size: 0.75rem; }
+  }
+  @media (max-width: 500px) {
+    .options-grid, .options-grid.cols-3, .options-grid.cols-4 {
+      grid-template-columns: 1fr;
+    }
+    .mood-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Netlify Forms 検出用(ビルド時にNetlifyが認識) -->
+<form name="lp-hearing" method="POST" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" style="position:absolute;left:-9999px;top:-9999px;visibility:hidden;pointer-events:none;">
+  <input type="hidden" name="form-name" value="lp-hearing">
+  <p style="display:none"><label>Don't fill this out: <input name="bot-field"></label></p>
+  <input type="text" name="_subject">
+  <input type="text" name="店舗名">
+  <input type="text" name="業種">
+  <input type="text" name="連絡先メール">
+  <input type="text" name="連絡先電話">
+  <input type="text" name="サービス名">
+  <input type="text" name="ターゲット顧客">
+  <input type="text" name="訴求ポイント">
+  <input type="text" name="デザインの雰囲気">
+  <input type="text" name="納期希望">
+  <input type="text" name="その他要望">
+  <textarea name="AIプロンプト"></textarea>
+  <textarea name="データJSON"></textarea>
+  <input type="file" name="ロゴ">
+  <input type="file" name="写真1">
+  <input type="file" name="写真2">
+  <input type="file" name="写真3">
+  <input type="file" name="写真4">
+  <input type="file" name="写真5">
+  <input type="file" name="写真6">
+  <input type="file" name="写真7">
+  <input type="file" name="写真8">
+  <input type="file" name="写真9">
+  <input type="file" name="写真10">
+  <button type="submit">Submit</button>
+</form>
+
+<!-- ============ HEADER ============ -->
+<header class="header">
+  <div class="brand">
+    <div class="brand-mark">L</div>
+    <div>
+      LP制作ヒアリング
+      <small>5 MIN · SELECT ONLY</small>
+    </div>
+  </div>
+  <div class="progress">
+    <span class="progress-label"><strong id="progCur">0</strong> / 7</span>
+    <div class="progress-bar"><div class="progress-fill" id="progFill"></div></div>
+  </div>
+  <div class="price-tag">
+    <span>制作費</span>
+    <span class="num">¥50,000</span>
+    <span class="en">FLAT</span>
+  </div>
+</header>
+
+<main class="main">
+
+  <!-- ========= INTRO ========= -->
+  <section class="step active" id="step-0">
+    <div class="intro">
+      <span class="en-tracking">LP Production — Hearing Sheet</span>
+      <h1>
+        選んでいくだけで、<br>
+        <span class="hl">あなたのLPが完成します。</span>
+      </h1>
+      <p class="intro-lead">
+        面倒な文章作成は一切不要。すべて選択式の設問にお答えいただくだけで、<br>
+        プロ品質のランディングページを <strong>¥50,000 / 最短5営業日</strong> で制作します。
+      </p>
+      <div class="intro-cards">
+        <div class="intro-card">
+          <div class="ic-num">01</div>
+          <h3>約 5 分で完了</h3>
+          <p>7ステップの質問に選択式で回答するだけ。難しい決断は不要です。</p>
+        </div>
+        <div class="intro-card">
+          <div class="ic-num">02</div>
+          <h3>視覚で選べる</h3>
+          <p>色も雰囲気も、10種類のカラーパレットから視覚的に選択いただけます。</p>
+        </div>
+        <div class="intro-card">
+          <div class="ic-num">03</div>
+          <h3>そのまま制作開始</h3>
+          <p>回答データをもとに、AIと人の手で仕上げた高品質なLPをお届けします。</p>
+        </div>
+      </div>
+      <button class="start-btn" onclick="goTo(1)">
+        ヒアリング開始
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- ========= STEP 1: BASIC INFO ========= -->
+  <section class="step" id="step-1">
+    <div class="step-head">
+      <span class="step-num">STEP 01 · Basic</span>
+      <h2>基本情報を教えてください</h2>
+      <p>お客様への連絡先やエリアなど、LPに掲載する最低限の情報のみお伺いします。</p>
+    </div>
+
+    <div class="form-section">
+      <div class="label">業種 <span class="required">必須</span></div>
+      <div class="options-grid cols-3" data-field="業種" data-type="radio">
+        <label class="opt radio"><input type="radio" name="業種" value="便利屋"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>便利屋</label>
+        <label class="opt radio"><input type="radio" name="業種" value="ハウスクリーニング"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>ハウスクリーニング</label>
+        <label class="opt radio"><input type="radio" name="業種" value="不用品回収"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>不用品回収</label>
+        <label class="opt radio"><input type="radio" name="業種" value="遺品整理・生前整理"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>遺品整理・生前整理</label>
+        <label class="opt radio"><input type="radio" name="業種" value="引越し"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>引越し</label>
+        <label class="opt radio"><input type="radio" name="業種" value="リフォーム・修繕"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>リフォーム・修繕</label>
+        <label class="opt radio"><input type="radio" name="業種" value="害虫駆除"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>害虫駆除</label>
+        <label class="opt radio"><input type="radio" name="業種" value="外構・造園"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>外構・造園</label>
+        <label class="opt radio"><input type="radio" name="業種" value="その他生活関連"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>その他</label>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="label">店舗・屋号 <span class="required">必須</span><small>※ LP のタイトルに使用します</small></div>
+      <input type="text" id="f-name" placeholder="例：便利屋！お助け本舗 埼玉和光店">
+    </div>
+
+    <div class="form-section">
+      <div class="label">電話番号 <span class="required">必須</span></div>
+      <input type="tel" id="f-tel" placeholder="例：0120-299-365">
+    </div>
+
+    <div class="form-section">
+      <div class="label">メールアドレス <span class="required">必須</span><small>※ プロトタイプ版のご連絡に使用します</small></div>
+      <input type="email" id="f-email" placeholder="例：info@benriya-angel.jp">
+    </div>
+
+    <div class="form-section">
+      <div class="label">対応エリア <span class="required">必須</span><small>※ メインの対応地域を入力</small></div>
+      <input type="text" id="f-area" placeholder="例：埼玉県和光市・新座市">
+    </div>
+
+    <div class="form-section">
+      <div class="label">営業開始年 <span class="optional">任意</span></div>
+      <div class="options-grid cols-4" data-field="創業" data-type="radio">
+        <label class="opt radio"><input type="radio" name="創業" value="創業1年未満"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>1年未満</label>
+        <label class="opt radio"><input type="radio" name="創業" value="創業1-5年"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>1〜5年</label>
+        <label class="opt radio"><input type="radio" name="創業" value="創業6-10年"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>6〜10年</label>
+        <label class="opt radio"><input type="radio" name="創業" value="創業11-20年"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>11〜20年</label>
+        <label class="opt radio"><input type="radio" name="創業" value="創業20年以上"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>20年以上</label>
+        <label class="opt radio"><input type="radio" name="創業" value="創業30年以上"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>30年以上</label>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="label">主なターゲット顧客 <span class="required">必須</span><small>※ 複数選択可</small></div>
+      <div class="options-grid cols-3" data-field="ターゲット" data-type="checkbox">
+        <label class="opt"><input type="checkbox" value="個人・一般家庭"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>個人・一般家庭</label>
+        <label class="opt"><input type="checkbox" value="高齢者世帯"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>高齢者世帯</label>
+        <label class="opt"><input type="checkbox" value="単身・一人暮らし"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>単身・一人暮らし</label>
+        <label class="opt"><input type="checkbox" value="子育て世帯"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>子育て世帯</label>
+        <label class="opt"><input type="checkbox" value="法人・店舗"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>法人・店舗</label>
+        <label class="opt"><input type="checkbox" value="不動産・管理会社"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>不動産・管理会社</label>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="label">価格帯 <span class="required">必須</span></div>
+      <div class="options-grid cols-3" data-field="価格帯" data-type="radio">
+        <label class="opt radio"><input type="radio" name="価格帯" value="格安・リーズナブル"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>格安・リーズナブル</label>
+        <label class="opt radio"><input type="radio" name="価格帯" value="標準的な価格帯"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>標準的</label>
+        <label class="opt radio"><input type="radio" name="価格帯" value="高品質・プレミアム"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>高品質・プレミアム</label>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========= STEP 2: SERVICES ========= -->
+  <section class="step" id="step-2">
+    <div class="step-head">
+      <span class="step-num">STEP 02 · Services</span>
+      <h2>提供サービスを選択してください</h2>
+      <p>該当するサービスをすべてチェックしてください。LPではこれを分かりやすいカテゴリにまとめて掲載します。</p>
+    </div>
+
+    <div class="form-section">
+      <div class="label">提供中のサービス <span class="required">必須</span><small>※ 複数選択可・いくつでも</small></div>
+      <div class="options-grid" data-field="サービス" data-type="checkbox">
+        <label class="opt"><input type="checkbox" value="お掃除・ハウスクリーニング"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="opt-emoji">🧹</span>お掃除・クリーニング</label>
+        <label class="opt"><input type="checkbox" value="エアコンクリーニング"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="opt-emoji">❄️</span>エアコン清掃</label>
+        <label class="opt"><input type="checkbox" value="引越し・荷物運び"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="opt-emoji">📦</span>引越し・荷物運び</label>
+        <label class="opt"><input type="checkbox" value="不用品処分・片付け"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="opt-emoji">🗑️</span>不用品処分</label>
+        <label class="opt"><input type="checkbox" value="遺品整理・生前整理"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="opt-emoji">🕯️</span>遺品・生前整理</label>
+        <label class="opt"><input type="checkbox" value="庭仕事・草刈り"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="opt-emoji">🌿</span>庭仕事・草刈り</label>
+        <label class="opt"><input type="checkbox" value="庭木剪定・伐採"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="opt-emoji">🌳</span>剪定・伐採</label>
+        <label class="opt"><input type="checkbox" value="家具組立"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="opt-emoji">🔨</span>家具組立</label>
+        <label class="opt"><input type="checkbox" value="大工仕事・小修繕"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="opt-emoji">🪚</span>大工仕事・小修繕</label>
+        <label class="opt"><input type="checkbox" value="害虫駆除"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="opt-emoji">🐝</span>害虫駆除</label>
+        <label class="opt"><input type="checkbox" value="各種代行"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="opt-emoji">🏃</span>各種代行業務</label>
+        <label class="opt"><input type="checkbox" value="買い物・送迎代行"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="opt-emoji">🛒</span>買い物・送迎</label>
+        <label class="opt"><input type="checkbox" value="PC・ITサポート"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="opt-emoji">💻</span>PC・ITサポート</label>
+        <label class="opt"><input type="checkbox" value="事務代行"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="opt-emoji">📋</span>事務代行</label>
+        <label class="opt"><input type="checkbox" value="高齢者見守り・サポート"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="opt-emoji">👵</span>高齢者サポート</label>
+        <label class="opt"><input type="checkbox" value="ペット関連サービス"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="opt-emoji">🐕</span>ペット関連</label>
+        <label class="opt"><input type="checkbox" value="店舗・オフィス清掃"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="opt-emoji">🏢</span>店舗・オフィス清掃</label>
+        <label class="opt"><input type="checkbox" value="空室・退去時クリーニング"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="opt-emoji">🏠</span>空室クリーニング</label>
+        <label class="opt"><input type="checkbox" value="イベント手伝い"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="opt-emoji">🎪</span>イベント手伝い</label>
+        <label class="opt"><input type="checkbox" value="印刷・デザイン"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="opt-emoji">🎨</span>印刷・デザイン</label>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="label">専門チーム・特化サービス <span class="optional">任意</span><small>※ 複数選択可</small></div>
+      <div class="options-grid cols-3" data-field="専門チーム" data-type="checkbox">
+        <label class="opt"><input type="checkbox" value="女性スタッフ専門チーム"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>女性スタッフ対応</label>
+        <label class="opt"><input type="checkbox" value="高齢者専門サポート"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>高齢者専門</label>
+        <label class="opt"><input type="checkbox" value="24時間対応"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>24時間緊急対応</label>
+        <label class="opt"><input type="checkbox" value="法人専門窓口"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>法人専門窓口</label>
+        <label class="opt"><input type="checkbox" value="定期契約プラン"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>定期契約プラン</label>
+        <label class="opt"><input type="checkbox" value="冠婚葬祭サポート"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>冠婚葬祭サポート</label>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========= STEP 3: STRENGTHS ========= -->
+  <section class="step" id="step-3">
+    <div class="step-head">
+      <span class="step-num">STEP 03 · Strengths</span>
+      <h2>強み・アピールポイントは？</h2>
+      <p>該当するものをすべて選択してください。LPの「選ばれる理由」セクションで強調表示します。</p>
+    </div>
+
+    <div class="form-section">
+      <div class="label">強み・特徴 <span class="required">必須</span><small>※ 複数選択可</small></div>
+      <div class="options-grid" data-field="強み" data-type="checkbox">
+        <label class="opt"><input type="checkbox" value="相談・見積もり無料"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>相談・見積もり無料</label>
+        <label class="opt"><input type="checkbox" value="最短即日対応"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>最短即日対応</label>
+        <label class="opt"><input type="checkbox" value="24時間365日対応"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>24時間365日対応</label>
+        <label class="opt"><input type="checkbox" value="土日祝も営業"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>土日祝も営業</label>
+        <label class="opt"><input type="checkbox" value="明朗会計・追加料金なし"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>明朗会計</label>
+        <label class="opt"><input type="checkbox" value="地域密着・創業歴あり"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>地域密着・歴史あり</label>
+        <label class="opt"><input type="checkbox" value="資格・許可保有"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>資格・許可保有</label>
+        <label class="opt"><input type="checkbox" value="女性スタッフ在籍"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>女性スタッフ在籍</label>
+        <label class="opt"><input type="checkbox" value="口コミ評価高い"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>口コミ評価高い</label>
+        <label class="opt"><input type="checkbox" value="全国ネットワーク"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>全国ネットワーク</label>
+        <label class="opt"><input type="checkbox" value="法人取引実績あり"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>法人取引実績</label>
+        <label class="opt"><input type="checkbox" value="LINEで気軽に相談可"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>LINEで相談OK</label>
+        <label class="opt"><input type="checkbox" value="自社スタッフのみ"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>自社スタッフのみ</label>
+        <label class="opt"><input type="checkbox" value="損害保険加入済み"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>損害保険加入</label>
+        <label class="opt"><input type="checkbox" value="作業後アフター保証"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>アフター保証</label>
+        <label class="opt"><input type="checkbox" value="キャッシュレス対応"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>キャッシュレス対応</label>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="label">特に強調したい強み（TOP3） <span class="optional">任意</span><small>※ 最大 3 つまで</small></div>
+      <div class="options-grid cols-3" data-field="TOP3" data-type="checkbox" data-max="3">
+        <label class="opt"><input type="checkbox" value="価格の安さ"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>価格の安さ</label>
+        <label class="opt"><input type="checkbox" value="スピード対応"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>スピード対応</label>
+        <label class="opt"><input type="checkbox" value="作業品質"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>作業品質</label>
+        <label class="opt"><input type="checkbox" value="信頼性・安心感"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>信頼性・安心感</label>
+        <label class="opt"><input type="checkbox" value="対応範囲の広さ"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>対応の広さ</label>
+        <label class="opt"><input type="checkbox" value="スタッフの丁寧さ"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>スタッフの丁寧さ</label>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========= STEP 4: MOOD ========= -->
+  <section class="step" id="step-4">
+    <div class="step-head">
+      <span class="step-num">STEP 04 · Mood</span>
+      <h2>LP全体の雰囲気は？</h2>
+      <p>お店のイメージに最も近い雰囲気を 1 つ選んでください。カラー・フォント・レイアウトの方向性が決まります。</p>
+    </div>
+
+    <div class="form-section">
+      <div class="label">デザインの雰囲気 <span class="required">必須</span></div>
+      <div class="mood-grid" data-field="雰囲気" data-type="radio">
+        <label class="mood">
+          <input type="radio" name="雰囲気" value="温かみ・家族的">
+          <div class="mood-visual" style="background:#F7E4D4">🏡</div>
+          <h4>温かみ・家族的</h4>
+          <p>親しみやすく、お客様に寄り添う</p>
+        </label>
+        <label class="mood">
+          <input type="radio" name="雰囲気" value="プロフェッショナル・信頼感">
+          <div class="mood-visual" style="background:#DCE5EC">🎖</div>
+          <h4>プロ・信頼感</h4>
+          <p>実績と専門性を伝える</p>
+        </label>
+        <label class="mood">
+          <input type="radio" name="雰囲気" value="モダン・洗練">
+          <div class="mood-visual" style="background:#1A1614;color:#F5F1E8">✦</div>
+          <h4>モダン・洗練</h4>
+          <p>スタイリッシュで都会的</p>
+        </label>
+        <label class="mood">
+          <input type="radio" name="雰囲気" value="ポップ・親しみ">
+          <div class="mood-visual" style="background:#FFE8A3">🎈</div>
+          <h4>ポップ・親しみ</h4>
+          <p>明るく元気、気軽な印象</p>
+        </label>
+        <label class="mood">
+          <input type="radio" name="雰囲気" value="高級感・ラグジュアリー">
+          <div class="mood-visual" style="background:#2C2724;color:#C5A572">◆</div>
+          <h4>高級・上質</h4>
+          <p>プレミアムで品のある印象</p>
+        </label>
+        <label class="mood">
+          <input type="radio" name="雰囲気" value="和風・伝統">
+          <div class="mood-visual" style="background:#F0E4D0;color:#8B2B1F">和</div>
+          <h4>和風・伝統</h4>
+          <p>日本的で落ち着いた品位</p>
+        </label>
+        <label class="mood">
+          <input type="radio" name="雰囲気" value="ナチュラル・エコ">
+          <div class="mood-visual" style="background:#D8E4C8">🌿</div>
+          <h4>ナチュラル・エコ</h4>
+          <p>自然派で環境に優しい</p>
+        </label>
+        <label class="mood">
+          <input type="radio" name="雰囲気" value="シンプル・ミニマル">
+          <div class="mood-visual" style="background:#F0F0F0">—</div>
+          <h4>シンプル・ミニマル</h4>
+          <p>情報がスッと伝わる無駄のなさ</p>
+        </label>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========= STEP 5: COLOR PALETTE ========= -->
+  <section class="step" id="step-5">
+    <div class="step-head">
+      <span class="step-num">STEP 05 · Color</span>
+      <h2>カラーパレットを選んでください</h2>
+      <p>10種類のパレットから、お店のイメージに最も合うものを 1 つお選びください。色は実際の見え方で判断できます。</p>
+    </div>
+
+    <div class="form-section">
+      <div class="palette-grid" data-field="カラーパレット" data-type="radio">
+
+        <label class="palette">
+          <input type="radio" name="カラーパレット" value="温もり×誠実 / メイン:#D9582A サブ:#3F5B3C 背景:#F7F1E3">
+          <div class="palette-preview">
+            <div class="pp-bg" style="background:#F7F1E3"></div>
+            <div class="pp-accent" style="background:#D9582A"></div>
+            <div class="pp-sub" style="background:#3F5B3C"></div>
+            <div class="pp-dot" style="background:#E8B94A"></div>
+          </div>
+          <div class="palette-name">温もり × 誠実</div>
+          <div class="palette-en">WARM TERRACOTTA</div>
+          <div class="palette-desc">クリーム × テラコッタ × 深緑。便利屋・生活系サービスと相性◎</div>
+          <div class="palette-chips">
+            <div class="palette-chip" style="background:#F7F1E3;color:#5c4e3a">#F7F1E3</div>
+            <div class="palette-chip" style="background:#D9582A;color:#fff">#D9582A</div>
+            <div class="palette-chip" style="background:#3F5B3C;color:#fff">#3F5B3C</div>
+          </div>
+          <div class="palette-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </label>
+
+        <label class="palette">
+          <input type="radio" name="カラーパレット" value="清潔×プロ / メイン:#1E3A5F サブ:#2BA188 背景:#FFFFFF">
+          <div class="palette-preview">
+            <div class="pp-bg" style="background:#FFFFFF"></div>
+            <div class="pp-accent" style="background:#1E3A5F"></div>
+            <div class="pp-sub" style="background:#2BA188"></div>
+            <div class="pp-dot" style="background:#E8F0F7"></div>
+          </div>
+          <div class="palette-name">清潔感 × プロ</div>
+          <div class="palette-en">CLEAN PROFESSIONAL</div>
+          <div class="palette-desc">ホワイト × ネイビー × ティール。クリーニング・清掃系に最適</div>
+          <div class="palette-chips">
+            <div class="palette-chip" style="background:#FFFFFF;color:#333;border-color:#ddd">#FFFFFF</div>
+            <div class="palette-chip" style="background:#1E3A5F;color:#fff">#1E3A5F</div>
+            <div class="palette-chip" style="background:#2BA188;color:#fff">#2BA188</div>
+          </div>
+          <div class="palette-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </label>
+
+        <label class="palette">
+          <input type="radio" name="カラーパレット" value="信頼×高級 / メイン:#0F1F3C サブ:#C5A572 背景:#F8F4ED">
+          <div class="palette-preview">
+            <div class="pp-bg" style="background:#F8F4ED"></div>
+            <div class="pp-accent" style="background:#0F1F3C"></div>
+            <div class="pp-sub" style="background:#C5A572"></div>
+            <div class="pp-dot" style="background:#8B2B1F"></div>
+          </div>
+          <div class="palette-name">信頼 × 高級</div>
+          <div class="palette-en">TRUST &amp; PREMIUM</div>
+          <div class="palette-desc">アイボリー × 紺 × ゴールド。高単価サービス・法人向けに</div>
+          <div class="palette-chips">
+            <div class="palette-chip" style="background:#F8F4ED;color:#5c4e3a">#F8F4ED</div>
+            <div class="palette-chip" style="background:#0F1F3C;color:#fff">#0F1F3C</div>
+            <div class="palette-chip" style="background:#C5A572;color:#fff">#C5A572</div>
+          </div>
+          <div class="palette-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </label>
+
+        <label class="palette">
+          <input type="radio" name="カラーパレット" value="ナチュラル×癒し / メイン:#6B7B4F サブ:#8B6F47 背景:#F0E8DB">
+          <div class="palette-preview">
+            <div class="pp-bg" style="background:#F0E8DB"></div>
+            <div class="pp-accent" style="background:#6B7B4F"></div>
+            <div class="pp-sub" style="background:#8B6F47"></div>
+            <div class="pp-dot" style="background:#D4A574"></div>
+          </div>
+          <div class="palette-name">ナチュラル × 癒し</div>
+          <div class="palette-en">NATURAL HEALING</div>
+          <div class="palette-desc">ベージュ × オリーブ × ウッド。造園・自然派サービスに</div>
+          <div class="palette-chips">
+            <div class="palette-chip" style="background:#F0E8DB;color:#5c4e3a">#F0E8DB</div>
+            <div class="palette-chip" style="background:#6B7B4F;color:#fff">#6B7B4F</div>
+            <div class="palette-chip" style="background:#8B6F47;color:#fff">#8B6F47</div>
+          </div>
+          <div class="palette-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </label>
+
+        <label class="palette">
+          <input type="radio" name="カラーパレット" value="元気×明るい / メイン:#FF6B35 サブ:#FFD23F 背景:#FFFFFF">
+          <div class="palette-preview">
+            <div class="pp-bg" style="background:#FFFFFF"></div>
+            <div class="pp-accent" style="background:#FF6B35"></div>
+            <div class="pp-sub" style="background:#FFD23F"></div>
+            <div class="pp-dot" style="background:#1a1a1a"></div>
+          </div>
+          <div class="palette-name">元気 × 明るい</div>
+          <div class="palette-en">ENERGETIC BRIGHT</div>
+          <div class="palette-desc">ホワイト × オレンジ × イエロー。ポップで親しみやすく</div>
+          <div class="palette-chips">
+            <div class="palette-chip" style="background:#FFFFFF;color:#333;border-color:#ddd">#FFFFFF</div>
+            <div class="palette-chip" style="background:#FF6B35;color:#fff">#FF6B35</div>
+            <div class="palette-chip" style="background:#FFD23F;color:#333">#FFD23F</div>
+          </div>
+          <div class="palette-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </label>
+
+        <label class="palette">
+          <input type="radio" name="カラーパレット" value="やさしさ×女性的 / メイン:#D4A5A5 サブ:#A8B5A0 背景:#FDF5F0">
+          <div class="palette-preview">
+            <div class="pp-bg" style="background:#FDF5F0"></div>
+            <div class="pp-accent" style="background:#D4A5A5"></div>
+            <div class="pp-sub" style="background:#A8B5A0"></div>
+            <div class="pp-dot" style="background:#8B6F6F"></div>
+          </div>
+          <div class="palette-name">やさしさ × 女性的</div>
+          <div class="palette-en">GENTLE FEMININE</div>
+          <div class="palette-desc">クリーム × ダスティピンク × セージ。女性向けサービスに</div>
+          <div class="palette-chips">
+            <div class="palette-chip" style="background:#FDF5F0;color:#5c4e3a">#FDF5F0</div>
+            <div class="palette-chip" style="background:#D4A5A5;color:#fff">#D4A5A5</div>
+            <div class="palette-chip" style="background:#A8B5A0;color:#fff">#A8B5A0</div>
+          </div>
+          <div class="palette-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </label>
+
+        <label class="palette">
+          <input type="radio" name="カラーパレット" value="モダン×洗練 / メイン:#1A1A1A サブ:#E63946 背景:#FAFAFA">
+          <div class="palette-preview">
+            <div class="pp-bg" style="background:#FAFAFA"></div>
+            <div class="pp-accent" style="background:#1A1A1A"></div>
+            <div class="pp-sub" style="background:#E63946"></div>
+            <div class="pp-dot" style="background:#666"></div>
+          </div>
+          <div class="palette-name">モダン × 洗練</div>
+          <div class="palette-en">MODERN SOPHISTICATED</div>
+          <div class="palette-desc">グレー × 黒 × レッド。都会的でスタイリッシュな印象</div>
+          <div class="palette-chips">
+            <div class="palette-chip" style="background:#FAFAFA;color:#333;border-color:#ddd">#FAFAFA</div>
+            <div class="palette-chip" style="background:#1A1A1A;color:#fff">#1A1A1A</div>
+            <div class="palette-chip" style="background:#E63946;color:#fff">#E63946</div>
+          </div>
+          <div class="palette-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </label>
+
+        <label class="palette">
+          <input type="radio" name="カラーパレット" value="和モダン×伝統 / メイン:#2C3E66 サブ:#C5443F 背景:#F4EDE0">
+          <div class="palette-preview">
+            <div class="pp-bg" style="background:#F4EDE0"></div>
+            <div class="pp-accent" style="background:#2C3E66"></div>
+            <div class="pp-sub" style="background:#C5443F"></div>
+            <div class="pp-dot" style="background:#C5A572"></div>
+          </div>
+          <div class="palette-name">和モダン × 伝統</div>
+          <div class="palette-en">JAPANESE MODERN</div>
+          <div class="palette-desc">生成り × 藍 × 朱。和風・老舗感のある品位</div>
+          <div class="palette-chips">
+            <div class="palette-chip" style="background:#F4EDE0;color:#5c4e3a">#F4EDE0</div>
+            <div class="palette-chip" style="background:#2C3E66;color:#fff">#2C3E66</div>
+            <div class="palette-chip" style="background:#C5443F;color:#fff">#C5443F</div>
+          </div>
+          <div class="palette-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </label>
+
+        <label class="palette">
+          <input type="radio" name="カラーパレット" value="エコ×自然 / メイン:#1E4D2B サブ:#B88B4A 背景:#FAFAF5">
+          <div class="palette-preview">
+            <div class="pp-bg" style="background:#FAFAF5"></div>
+            <div class="pp-accent" style="background:#1E4D2B"></div>
+            <div class="pp-sub" style="background:#B88B4A"></div>
+            <div class="pp-dot" style="background:#7D9E62"></div>
+          </div>
+          <div class="palette-name">エコ × 自然</div>
+          <div class="palette-en">ECO NATURAL</div>
+          <div class="palette-desc">ホワイト × 深緑 × ウッド。SDGs・環境意識を訴求</div>
+          <div class="palette-chips">
+            <div class="palette-chip" style="background:#FAFAF5;color:#5c4e3a">#FAFAF5</div>
+            <div class="palette-chip" style="background:#1E4D2B;color:#fff">#1E4D2B</div>
+            <div class="palette-chip" style="background:#B88B4A;color:#fff">#B88B4A</div>
+          </div>
+          <div class="palette-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </label>
+
+        <label class="palette">
+          <input type="radio" name="カラーパレット" value="ミニマル×上品 / メイン:#0A0A0A サブ:#5B7C99 背景:#F5F5F3">
+          <div class="palette-preview">
+            <div class="pp-bg" style="background:#F5F5F3"></div>
+            <div class="pp-accent" style="background:#0A0A0A"></div>
+            <div class="pp-sub" style="background:#5B7C99"></div>
+            <div class="pp-dot" style="background:#CCC"></div>
+          </div>
+          <div class="palette-name">ミニマル × 上品</div>
+          <div class="palette-en">MINIMAL REFINED</div>
+          <div class="palette-desc">ライトグレー × 黒 × ブルー。情報がスッと伝わる無駄のなさ</div>
+          <div class="palette-chips">
+            <div class="palette-chip" style="background:#F5F5F3;color:#333;border-color:#ddd">#F5F5F3</div>
+            <div class="palette-chip" style="background:#0A0A0A;color:#fff">#0A0A0A</div>
+            <div class="palette-chip" style="background:#5B7C99;color:#fff">#5B7C99</div>
+          </div>
+          <div class="palette-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </label>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========= STEP 6: TYPOGRAPHY & DETAILS ========= -->
+  <section class="step" id="step-6">
+    <div class="step-head">
+      <span class="step-num">STEP 06 · Details</span>
+      <h2>細部とアセットを教えてください</h2>
+      <p>フォント・セクション・CTA・キャッチコピーの選択に加え、ロゴや写真があればアップロードしてください。</p>
+    </div>
+
+    <div class="form-section">
+      <div class="label">ロゴ画像 <span class="optional">任意</span><small>※ PNG / JPG / SVG / 10MB以内</small></div>
+      <div class="upload-area" id="logoUpload">
+        <input type="file" id="logoInput" accept="image/*" hidden>
+        <div class="upload-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <p>クリックまたはドラッグ&ドロップ</p>
+        <p class="upload-sub">お店のロゴ画像があればアップロードしてください（1ファイル）</p>
+      </div>
+      <div class="upload-previews" id="logoPreviews"></div>
+    </div>
+
+    <div class="form-section">
+      <div class="label">LPに使用したい写真 <span class="optional">任意</span><small>※ 最大10枚 / 各10MB以内</small></div>
+      <div class="upload-area" id="photoUpload">
+        <input type="file" id="photoInput" accept="image/*" multiple hidden>
+        <div class="upload-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <p>クリックまたはドラッグ&ドロップ</p>
+        <p class="upload-sub">スタッフ写真・作業風景・店内写真など、LP素材に使いたい画像</p>
+      </div>
+      <div class="upload-previews" id="photoPreviews"></div>
+    </div>
+
+    <div class="form-section">
+      <div class="label">フォント・文字の印象 <span class="required">必須</span></div>
+      <div class="font-grid" data-field="フォント" data-type="radio">
+        <label class="font-opt">
+          <input type="radio" name="フォント" value="丸みのある優しい系（Zen Maru Gothic 等）">
+          <div class="font-preview" style="font-family: 'Zen Kaku Gothic New', sans-serif; font-weight: 500;">暮らしのお手伝い</div>
+          <div class="font-preview-en" style="font-family: 'Fraunces', serif; font-style: italic; font-weight: 400;">Your everyday helper</div>
+          <div class="font-name">丸みのある優しい系</div>
+          <div class="font-desc">親しみやすく、家族的で温かい印象</div>
+        </label>
+        <label class="font-opt">
+          <input type="radio" name="フォント" value="シャープでモダン系（Noto Sans 等）">
+          <div class="font-preview" style="font-family: 'Hiragino Sans', 'Helvetica Neue', sans-serif; font-weight: 700;">暮らしのお手伝い</div>
+          <div class="font-preview-en" style="font-family: 'Helvetica Neue', sans-serif; font-weight: 600; letter-spacing: 0.05em;">YOUR EVERYDAY HELPER</div>
+          <div class="font-name">シャープでモダン</div>
+          <div class="font-desc">都会的でプロフェッショナルな印象</div>
+        </label>
+        <label class="font-opt">
+          <input type="radio" name="フォント" value="クラシック・上品系（Shippori Mincho 等）">
+          <div class="font-preview" style="font-family: 'Shippori Mincho', serif; font-weight: 500;">暮らしのお手伝い</div>
+          <div class="font-preview-en" style="font-family: 'Fraunces', serif; font-weight: 400;">Your everyday helper</div>
+          <div class="font-name">クラシック・上品</div>
+          <div class="font-desc">格式高く、老舗感のある落ち着き</div>
+        </label>
+        <label class="font-opt">
+          <input type="radio" name="フォント" value="和風・伝統系（Noto Serif JP 等）">
+          <div class="font-preview" style="font-family: 'Shippori Mincho', 'Yu Mincho', serif; font-weight: 700;">暮らしのお手伝い</div>
+          <div class="font-preview-en" style="font-family: 'Shippori Mincho', serif; font-weight: 500; font-style: italic;">暮 ら し の 手 伝 い</div>
+          <div class="font-name">和風・伝統</div>
+          <div class="font-desc">日本的で、深みと品のある印象</div>
+        </label>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="label">LPに掲載するセクション <span class="required">必須</span><small>※ 複数選択可</small></div>
+      <div class="options-grid" data-field="掲載セクション" data-type="checkbox">
+        <label class="opt"><input type="checkbox" value="お客様の声・口コミ"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>お客様の声</label>
+        <label class="opt"><input type="checkbox" value="提携企業・取引実績"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>提携企業ロゴ</label>
+        <label class="opt"><input type="checkbox" value="スタッフ紹介"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>スタッフ紹介</label>
+        <label class="opt"><input type="checkbox" value="料金表・プラン"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>料金表</label>
+        <label class="opt"><input type="checkbox" value="よくあるご質問"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>よくある質問</label>
+        <label class="opt"><input type="checkbox" value="ご利用の流れ"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>ご利用の流れ</label>
+        <label class="opt"><input type="checkbox" value="施工・対応事例"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>施工事例</label>
+        <label class="opt"><input type="checkbox" value="会社沿革・代表挨拶"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>代表メッセージ</label>
+        <label class="opt"><input type="checkbox" value="お知らせ・ブログ"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>お知らせ・ブログ</label>
+        <label class="opt"><input type="checkbox" value="資格・免許一覧"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>資格・免許</label>
+        <label class="opt"><input type="checkbox" value="対応地域マップ"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>対応地域</label>
+        <label class="opt"><input type="checkbox" value="メディア掲載実績"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>メディア掲載</label>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="label">主な連絡手段 <span class="required">必須</span><small>※ 複数選択可</small></div>
+      <div class="options-grid cols-4" data-field="連絡手段" data-type="checkbox">
+        <label class="opt"><input type="checkbox" value="電話"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>📞 電話</label>
+        <label class="opt"><input type="checkbox" value="LINE"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>💬 LINE</label>
+        <label class="opt"><input type="checkbox" value="メールフォーム"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>✉️ フォーム</label>
+        <label class="opt"><input type="checkbox" value="メール"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>📧 メール</label>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="label">最も重視する CTA <span class="required">必須</span></div>
+      <div class="options-grid cols-4" data-field="CTA重点" data-type="radio">
+        <label class="opt radio"><input type="radio" name="CTA重点" value="電話を最重視"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>電話重視</label>
+        <label class="opt radio"><input type="radio" name="CTA重点" value="LINEを最重視"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>LINE重視</label>
+        <label class="opt radio"><input type="radio" name="CTA重点" value="フォーム入力を最重視"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>フォーム重視</label>
+        <label class="opt radio"><input type="radio" name="CTA重点" value="バランス型"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>バランス</label>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="label">キャッチコピーの方向性 <span class="required">必須</span></div>
+      <div class="options-grid cols-2" data-field="キャッチコピー" data-type="radio">
+        <label class="opt radio"><input type="radio" name="キャッチコピー" value="安心感・寄り添い型"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>安心感・寄り添い型「そばにいます」</label>
+        <label class="opt radio"><input type="radio" name="キャッチコピー" value="即解決・問題解決型"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>即解決型「困りごとを、すぐに」</label>
+        <label class="opt radio"><input type="radio" name="キャッチコピー" value="専門性・プロ訴求型"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>プロ訴求型「確かな技術で」</label>
+        <label class="opt radio"><input type="radio" name="キャッチコピー" value="親しみ・気軽さ訴求型"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>親しみ型「気軽に相談してね」</label>
+        <label class="opt radio"><input type="radio" name="キャッチコピー" value="価格・コスパ訴求型"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>価格訴求型「地域最安値」</label>
+        <label class="opt radio"><input type="radio" name="キャッチコピー" value="ストーリー・想い訴求型"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>想い訴求型「こんな想いで」</label>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="label">参考サイト・好みの雰囲気 <span class="optional">任意</span><small>※ 複数選択可</small></div>
+      <div class="options-grid cols-3" data-field="参考" data-type="checkbox">
+        <label class="opt"><input type="checkbox" value="大手企業サイト風（信頼感）"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>大手企業風</label>
+        <label class="opt"><input type="checkbox" value="おしゃれカフェサイト風"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>カフェ風おしゃれ</label>
+        <label class="opt"><input type="checkbox" value="職人・工房サイト風"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>職人・工房風</label>
+        <label class="opt"><input type="checkbox" value="ECサイト風（わかりやすさ）"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>EC風わかりやすく</label>
+        <label class="opt"><input type="checkbox" value="病院・クリニック風（安心）"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>クリニック風</label>
+        <label class="opt"><input type="checkbox" value="スタートアップ風（モダン）"><span class="opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>スタートアップ風</label>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========= STEP 7: CONFIRM & SUBMIT ========= -->
+  <section class="step" id="step-7">
+
+    <!-- 確認画面 -->
+    <div id="confirmView">
+      <div class="step-head">
+        <span class="step-num">STEP 07 · Confirm</span>
+        <h2>最後に内容をご確認ください</h2>
+        <p>下記の内容で LP 制作を承ります。よろしければ「この内容で送信する」を押してください。</p>
+      </div>
+
+      <div class="summary-content" id="summaryContent">
+        <!-- Summary injected by JS -->
+      </div>
+
+      <div class="submit-area">
+        <p class="submit-note">送信後、2日ほどでプロトタイプ版をご提出いたします。</p>
+        <button class="btn-submit" id="submitBtn" onclick="submitForm()">
+          この内容で送信する
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- 送信中 -->
+    <div class="state-view" id="loadingView" style="display:none;">
+      <div class="loading-ring"></div>
+      <h2>送信しています</h2>
+      <p>アップロードした画像の容量によっては少々お時間をいただきます。<br>ページを閉じずにお待ちください。</p>
+    </div>
+
+    <!-- 送信完了 -->
+    <div class="state-view" id="successView" style="display:none;">
+      <div class="state-icon success">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <span class="en-tracking" style="color: var(--success); display: block; margin-bottom: 14px;">Thank You</span>
+      <h2>お疲れさまでした!</h2>
+      <p>このたびは御社の詳細情報をいただき、ありがとうございます。</p>
+      <div class="next-steps">
+        <p style="margin:0;line-height:1.9">
+          いただいた内容をもとに、<strong>2日ほどでプロトタイプ版</strong>を一度ご提出いたします。<br>
+          その後、<strong>オンラインミーティング</strong>にて細かい部分の調整についてご相談させていただけますと幸いです。
+        </p>
+      </div>
+    </div>
+
+    <!-- 送信エラー -->
+    <div class="state-view" id="errorView" style="display:none;">
+      <div class="state-icon error">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <h2>送信に失敗しました</h2>
+      <p>お手数ですが、少し時間をおいて再度お試しください。<br>問題が続く場合は、お電話でお問い合わせください。</p>
+      <button class="btn-submit" style="margin-top: 40px;" onclick="retrySubmit()">
+        確認画面に戻る
+      </button>
+    </div>
+
+  </section>
+
+</main>
+
+<!-- ============ NAV BAR ============ -->
+<nav class="nav-bar" id="navBar">
+  <button class="btn btn-prev" id="btnPrev" onclick="goPrev()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    戻る
+  </button>
+  <div class="nav-info">
+    <span><span class="cur" id="navCur">1</span> <span class="total">/ 7</span></span>
+  </div>
+  <button class="btn btn-next" id="btnNext" onclick="goNext()">
+    次へ
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+</nav>
+
+<script>
+  // ====================================================================
+  // 【設定】Netlify Forms を利用(自動メール通知)
+  // --------------------------------------------------------------------
+  // 送信先: 自サイトのルート(Netlifyが自動処理)
+  // 通知先メールアドレス: Netlify ダッシュボードで設定
+  //   Site settings → Forms → Form notifications → Add notification
+  //   → Email notification → tkinoshita@cavestudio.jp を登録
+  // ====================================================================
+  const SUBMIT_ENDPOINT = '/';
+  const FORM_NAME = 'lp-hearing';
+  const MAX_FILE_SIZE_MB = 10;
+  const MAX_PHOTOS = 10;
+
+  const TOTAL_STEPS = 7;
+  let currentStep = 0;
+  const data = {};
+  let logoFile = null;
+  let photoFiles = [];
+
+  // ====================================================================
+  // ナビゲーション
+  // ====================================================================
+  function goTo(step) {
+    document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+    const target = document.getElementById('step-' + step);
+    if (!target) return;
+    target.classList.add('active');
+    currentStep = step;
+
+    const progressPct = (step / TOTAL_STEPS) * 100;
+    document.getElementById('progFill').style.width = progressPct + '%';
+    document.getElementById('progCur').textContent = step;
+    document.getElementById('navCur').textContent = step;
+
+    const navBar = document.getElementById('navBar');
+    if (step === 0) {
+      navBar.classList.add('hidden');
+    } else {
+      navBar.classList.remove('hidden');
+    }
+
+    document.getElementById('btnPrev').disabled = (step <= 1);
+    const btnNext = document.getElementById('btnNext');
+    if (step === TOTAL_STEPS) {
+      btnNext.style.display = 'none';
+    } else {
+      btnNext.style.display = 'inline-flex';
+      btnNext.innerHTML = (step === TOTAL_STEPS - 1)
+        ? '内容を確認する <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+        : '次へ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    }
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    if (step === TOTAL_STEPS) {
+      collectAllData();
+      renderSummary();
+    }
+  }
+
+  function goNext() {
+    if (currentStep === 1) {
+      const name = document.getElementById('f-name').value.trim();
+      const tel = document.getElementById('f-tel').value.trim();
+      const email = document.getElementById('f-email').value.trim();
+      const area = document.getElementById('f-area').value.trim();
+      if (!name || !tel || !email || !area) {
+        alert('店舗名・電話番号・メールアドレス・対応エリアは必ず入力してください。');
+        return;
+      }
+      // メール形式の簡易チェック
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        alert('メールアドレスの形式が正しくありません。');
+        return;
+      }
+    }
+    if (currentStep < TOTAL_STEPS) goTo(currentStep + 1);
+  }
+  function goPrev() { if (currentStep > 1) goTo(currentStep - 1); }
+
+  // ====================================================================
+  // 選択処理（change イベントベース / ネイティブ挙動との二重発火を回避）
+  // ====================================================================
+  document.querySelectorAll('[data-field]').forEach(group => {
+    const type = group.getAttribute('data-type');
+    const max = parseInt(group.getAttribute('data-max') || '0');
+
+    group.querySelectorAll('input').forEach(input => {
+      input.addEventListener('change', () => {
+        if (type === 'radio') {
+          // ラジオ: 全兄弟の visual state を更新
+          group.querySelectorAll('.opt, .mood, .palette, .font-opt').forEach(el => {
+            const elInput = el.querySelector('input');
+            el.classList.toggle('selected', elInput === input && input.checked);
+          });
+        } else {
+          // チェックボックス
+          const label = input.closest('.opt, .mood, .palette, .font-opt');
+          if (input.checked && max > 0) {
+            const selectedCount = group.querySelectorAll('.selected').length;
+            if (selectedCount >= max) {
+              input.checked = false;
+              alert('最大 ' + max + ' つまで選択できます。');
+              return;
+            }
+          }
+          label.classList.toggle('selected', input.checked);
+        }
+      });
+    });
+  });
+
+  // ====================================================================
+  // ファイルアップロード
+  // ====================================================================
+  function setupUpload(areaId, inputId, previewsId, isLogo) {
+    const area = document.getElementById(areaId);
+    const input = document.getElementById(inputId);
+    const previews = document.getElementById(previewsId);
+
+    // クリックで選択
+    area.addEventListener('click', () => input.click());
+
+    // ドラッグ&ドロップ
+    area.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      area.classList.add('drag-over');
+    });
+    area.addEventListener('dragleave', () => area.classList.remove('drag-over'));
+    area.addEventListener('drop', (e) => {
+      e.preventDefault();
+      area.classList.remove('drag-over');
+      handleFiles(e.dataTransfer.files);
+    });
+
+    input.addEventListener('change', () => {
+      handleFiles(input.files);
+      input.value = ''; // 同じファイルを再選択可能に
+    });
+
+    function handleFiles(fileList) {
+      const files = Array.from(fileList);
+      for (const file of files) {
+        if (file.size > MAX_FILE_SIZE_MB * 1024 * 1024) {
+          alert(file.name + ' はサイズが大きすぎます（' + MAX_FILE_SIZE_MB + 'MB以下にしてください）');
+          continue;
+        }
+        if (isLogo) {
+          logoFile = file;
+          break; // ロゴは1枚のみ
+        } else {
+          if (photoFiles.length >= MAX_PHOTOS) {
+            alert('写真は最大 ' + MAX_PHOTOS + ' 枚までです');
+            break;
+          }
+          photoFiles.push(file);
+        }
+      }
+      renderPreviews();
+    }
+
+    function renderPreviews() {
+      previews.innerHTML = '';
+      if (isLogo) {
+        if (logoFile) {
+          previews.appendChild(createPreviewItem(logoFile, () => {
+            logoFile = null;
+            renderPreviews();
+          }));
+        }
+      } else {
+        photoFiles.forEach((f, idx) => {
+          previews.appendChild(createPreviewItem(f, () => {
+            photoFiles.splice(idx, 1);
+            renderPreviews();
+          }));
+        });
+      }
+    }
+
+    function createPreviewItem(file, onRemove) {
+      const div = document.createElement('div');
+      div.className = 'upload-preview-item';
+      if (file.type.startsWith('image/')) {
+        const img = document.createElement('img');
+        img.src = URL.createObjectURL(file);
+        img.onload = () => URL.revokeObjectURL(img.src);
+        div.appendChild(img);
+      }
+      const fname = document.createElement('div');
+      fname.className = 'filename';
+      fname.textContent = file.name;
+      div.appendChild(fname);
+      const btn = document.createElement('button');
+      btn.className = 'remove-btn';
+      btn.type = 'button';
+      btn.innerHTML = '&times;';
+      btn.setAttribute('aria-label', '削除');
+      btn.onclick = (e) => { e.stopPropagation(); onRemove(); };
+      div.appendChild(btn);
+      return div;
+    }
+  }
+
+  setupUpload('logoUpload', 'logoInput', 'logoPreviews', true);
+  setupUpload('photoUpload', 'photoInput', 'photoPreviews', false);
+
+  // ====================================================================
+  // データ集約
+  // ====================================================================
+  function collectAllData() {
+    data['店舗名'] = document.getElementById('f-name').value.trim();
+    data['電話番号'] = document.getElementById('f-tel').value.trim();
+    data['メールアドレス'] = document.getElementById('f-email').value.trim();
+    data['対応エリア'] = document.getElementById('f-area').value.trim();
+
+    document.querySelectorAll('[data-field]').forEach(group => {
+      const field = group.getAttribute('data-field');
+      const type = group.getAttribute('data-type');
+      const selected = [...group.querySelectorAll('.selected input')].map(i => i.value);
+      if (type === 'radio') data[field] = selected[0] || '';
+      else data[field] = selected;
+    });
+  }
+
+  // ====================================================================
+  // サマリー表示（ユーザー向け）
+  // ====================================================================
+  function renderSummary() {
+    const c = document.getElementById('summaryContent');
+    const chipList = arr => (arr && arr.length)
+      ? '<div class="chips">' + arr.map(v => '<span class="summary-chip">' + v + '</span>').join('') + '</div>'
+      : '<span class="val mute">（未選択）</span>';
+    const val = v => v ? v : '<span class="val mute">（未選択）</span>';
+
+    c.innerHTML =
+      '<h3><span class="num">01</span>基本情報</h3>' +
+      '<div class="summary-row"><div class="key">業種</div><div class="val">' + val(data['業種']) + '</div></div>' +
+      '<div class="summary-row"><div class="key">店舗名</div><div class="val">' + val(data['店舗名']) + '</div></div>' +
+      '<div class="summary-row"><div class="key">電話番号</div><div class="val">' + val(data['電話番号']) + '</div></div>' +
+      '<div class="summary-row"><div class="key">メールアドレス</div><div class="val">' + val(data['メールアドレス']) + '</div></div>' +
+      '<div class="summary-row"><div class="key">対応エリア</div><div class="val">' + val(data['対応エリア']) + '</div></div>' +
+      '<div class="summary-row"><div class="key">営業歴</div><div class="val">' + val(data['創業']) + '</div></div>' +
+      '<div class="summary-row"><div class="key">ターゲット顧客</div><div class="val">' + chipList(data['ターゲット']) + '</div></div>' +
+      '<div class="summary-row"><div class="key">価格帯</div><div class="val">' + val(data['価格帯']) + '</div></div>' +
+
+      '<h3><span class="num">02</span>提供サービス</h3>' +
+      '<div class="summary-row"><div class="key">サービス内容</div><div class="val">' + chipList(data['サービス']) + '</div></div>' +
+      '<div class="summary-row"><div class="key">専門チーム</div><div class="val">' + chipList(data['専門チーム']) + '</div></div>' +
+
+      '<h3><span class="num">03</span>強み・特徴</h3>' +
+      '<div class="summary-row"><div class="key">強み</div><div class="val">' + chipList(data['強み']) + '</div></div>' +
+      '<div class="summary-row"><div class="key">TOP3訴求</div><div class="val">' + chipList(data['TOP3']) + '</div></div>' +
+
+      '<h3><span class="num">04</span>デザインの方向性</h3>' +
+      '<div class="summary-row"><div class="key">雰囲気</div><div class="val">' + val(data['雰囲気']) + '</div></div>' +
+      '<div class="summary-row"><div class="key">カラーパレット</div><div class="val">' + val(data['カラーパレット']) + '</div></div>' +
+      '<div class="summary-row"><div class="key">フォント</div><div class="val">' + val(data['フォント']) + '</div></div>' +
+
+      '<h3><span class="num">05</span>LP構成・CTA</h3>' +
+      '<div class="summary-row"><div class="key">掲載セクション</div><div class="val">' + chipList(data['掲載セクション']) + '</div></div>' +
+      '<div class="summary-row"><div class="key">連絡手段</div><div class="val">' + chipList(data['連絡手段']) + '</div></div>' +
+      '<div class="summary-row"><div class="key">CTA重点</div><div class="val">' + val(data['CTA重点']) + '</div></div>' +
+      '<div class="summary-row"><div class="key">キャッチコピー方向</div><div class="val">' + val(data['キャッチコピー']) + '</div></div>' +
+      '<div class="summary-row"><div class="key">参考テイスト</div><div class="val">' + chipList(data['参考']) + '</div></div>' +
+
+      '<h3><span class="num">06</span>アップロード素材</h3>' +
+      '<div class="summary-row"><div class="key">ロゴ</div><div class="val">' + (logoFile ? logoFile.name : '<span class="val mute">（なし）</span>') + '</div></div>' +
+      '<div class="summary-row"><div class="key">写真</div><div class="val">' + (photoFiles.length ? photoFiles.length + ' 枚' : '<span class="val mute">（なし）</span>') + '</div></div>';
+  }
+
+  // ====================================================================
+  // AI用プロンプト生成（内部処理・ユーザー非表示）
+  // ====================================================================
+  function buildPrompt() {
+    const list = arr => (arr && arr.length) ? arr.map(v => '  - ' + v).join('\n') : '  - （未選択）';
+    const v = x => x || '（未選択）';
+
+    return '# LP制作指示書 / Landing Page Brief\n\n' +
+      '以下の情報をもとに、プロ品質のランディングページ (HTML + CSS + JS / 1ファイル完結) を作成してください。\n\n' +
+      '━━━━━━━━━━━━━━━━━━━━\n' +
+      '## 1. 基本情報\n' +
+      '━━━━━━━━━━━━━━━━━━━━\n' +
+      '- 業種: ' + v(data['業種']) + '\n' +
+      '- 店舗名: ' + v(data['店舗名']) + '\n' +
+      '- 電話番号: ' + v(data['電話番号']) + '\n' +
+      '- メールアドレス: ' + v(data['メールアドレス']) + '\n' +
+      '- 対応エリア: ' + v(data['対応エリア']) + '\n' +
+      '- 営業歴: ' + v(data['創業']) + '\n' +
+      '- 価格帯: ' + v(data['価格帯']) + '\n\n' +
+      '### ターゲット顧客\n' + list(data['ターゲット']) + '\n\n' +
+      '━━━━━━━━━━━━━━━━━━━━\n' +
+      '## 2. 提供サービス\n' +
+      '━━━━━━━━━━━━━━━━━━━━\n' +
+      '### メインサービス\n' + list(data['サービス']) + '\n\n' +
+      '### 専門チーム・特化プラン\n' + list(data['専門チーム']) + '\n\n' +
+      '※ 上記サービスは LP 上で 5〜7 個のカテゴリにまとめて整理してください。\n\n' +
+      '━━━━━━━━━━━━━━━━━━━━\n' +
+      '## 3. 強み・選ばれる理由\n' +
+      '━━━━━━━━━━━━━━━━━━━━\n' +
+      '### 全強み\n' + list(data['強み']) + '\n\n' +
+      '### 特に強調するTOP3\n' + list(data['TOP3']) + '\n\n' +
+      '━━━━━━━━━━━━━━━━━━━━\n' +
+      '## 4. デザイン指定\n' +
+      '━━━━━━━━━━━━━━━━━━━━\n' +
+      '- 全体の雰囲気: ' + v(data['雰囲気']) + '\n' +
+      '- カラーパレット: ' + v(data['カラーパレット']) + '\n' +
+      '- フォント方針: ' + v(data['フォント']) + '\n' +
+      '- 参考テイスト:\n' + list(data['参考']) + '\n\n' +
+      '━━━━━━━━━━━━━━━━━━━━\n' +
+      '## 5. LP構成・CTA\n' +
+      '━━━━━━━━━━━━━━━━━━━━\n' +
+      '### 掲載するセクション\n' + list(data['掲載セクション']) + '\n\n' +
+      '### お問い合わせ手段\n' + list(data['連絡手段']) + '\n\n' +
+      '- 最重視CTA: ' + v(data['CTA重点']) + '\n' +
+      '- キャッチコピーの方向性: ' + v(data['キャッチコピー']) + '\n\n' +
+      '━━━━━━━━━━━━━━━━━━━━\n' +
+      '## 6. 添付ファイル\n' +
+      '━━━━━━━━━━━━━━━━━━━━\n' +
+      '- ロゴ: ' + (logoFile ? logoFile.name : '（なし）') + '\n' +
+      '- 写真: ' + (photoFiles.length ? photoFiles.map(f => f.name).join(', ') : '（なし）') + '\n\n' +
+      '━━━━━━━━━━━━━━━━━━━━\n' +
+      '## 7. 制作要件\n' +
+      '━━━━━━━━━━━━━━━━━━━━\n' +
+      '- 形式: HTML + インラインCSS + JS (単一ファイル)\n' +
+      '- レスポンシブ対応必須 (スマホ / タブレット / PC)\n' +
+      '- 固定ヘッダー + 電話番号を常時表示\n' +
+      '- スマホ時は画面下にフローティングCTA (電話・LINE)\n' +
+      '- ファーストビューに「無料相談」「' + v(data['CTA重点']) + '」を強く訴求\n' +
+      '- 情報は選んだカラーパレットに沿って構成\n' +
+      '- 「' + v(data['雰囲気']) + '」の世界観を全体で統一\n' +
+      '- キャッチコピーは「' + v(data['キャッチコピー']) + '」の方針で執筆\n' +
+      '- 提供サービスはカード型グリッドで視覚的に整理\n' +
+      '- 「ご利用の流れ」は4ステップ構成\n' +
+      '- フッターに運営情報と免責事項を配置\n\n' +
+      '上記の指示に従って、コピー&ペーストで即公開可能な完成版LPをひとつ生成してください。';
+  }
+
+  // ====================================================================
+  // 送信処理
+  // ====================================================================
+  async function submitForm() {
+    // 表示切替
+    document.getElementById('confirmView').style.display = 'none';
+    document.getElementById('loadingView').style.display = 'block';
+
+    const prompt = buildPrompt();
+
+    // multipart/form-data で送信（ファイル添付対応）
+    const fd = new FormData();
+
+    // Netlify Forms 識別用(必須)
+    fd.append('form-name', FORM_NAME);
+
+    // メール件名(Netlify通知メールの件名に反映)
+    fd.append('_subject', '【LP制作ヒアリング】' + (data['店舗名'] || '新規案件'));
+
+    // AI用プロンプト（これが最重要ペイロード）
+    fd.append('AIプロンプト', prompt);
+
+    // 元データをJSON形式でも送信（再処理用）
+    fd.append('データJSON', JSON.stringify(data, null, 2));
+
+    // 個別フィールド（メール本文での可読性向上）
+    Object.keys(data).forEach(key => {
+      const val = data[key];
+      fd.append(key, Array.isArray(val) ? val.join(', ') : (val || ''));
+    });
+
+    // 添付ファイル
+    if (logoFile) fd.append('ロゴ', logoFile, logoFile.name);
+    photoFiles.forEach((f, i) => fd.append('写真' + (i + 1), f, f.name));
+
+    try {
+      const res = await fetch(SUBMIT_ENDPOINT, {
+        method: 'POST',
+        body: fd
+      });
+
+      if (!res.ok) throw new Error('送信失敗: ' + res.status);
+
+      document.getElementById('loadingView').style.display = 'none';
+      document.getElementById('successView').style.display = 'block';
+      document.getElementById('navBar').classList.add('hidden');
+    } catch (err) {
+      console.error('Submit error:', err);
+      document.getElementById('loadingView').style.display = 'none';
+      document.getElementById('errorView').style.display = 'block';
+    }
+  }
+
+  function retrySubmit() {
+    document.getElementById('errorView').style.display = 'none';
+    document.getElementById('confirmView').style.display = 'block';
+  }
+
+  // Init
+  goTo(0);
+</script>
+
+</body>
+</html>
